@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techmax — Tecnologia que conecta</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+      }
+    html {
+    scroll-behavior: smooth;
+     scroll-padding-top: 90px;
+      }
+    body {
+     font-family: Arial, Helvetica, san
+        -serif;
+      color: #17152b;
+      background: #ffffff;
+      line-height: 1.6;
+        }
+    img {
+      max-width: 100%;
+      display: block;
+        }
+    a {
+    text-decoration: none;
+     color: inherit;
+        }
+    .container {
+     width: 90%;
+     max-width: 1150px;
+     margin: auto;
+        }
+        :root {
+            --roxo: #7049e8;
+            --roxo-escuro: #5032bd;
+            --lilas: #f2edff;
+            --texto: #17152b;
+            --cinza: #6f7083;
+            --branco: #ffffff;
+            --verde: #c8f36b;
+        }
+        .aviso {
+            background: #fff1d5;
+            color: #76500b;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        header {
+            background: white;
+            border-bottom: 1px solid #eeeeF5;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .menu {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--roxo);
+            letter-spacing: -1px;
+        }
+        .logo span {
+            color: #aaa0cf;
+            font-weight: normal;
+        }
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+        nav a {
+            font-size: 13px;
+            font-weight: bold;
+            color: #5c5c70;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: var(--roxo);
+        }
+        .botao-menu {
+            background: var(--texto);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .inicio {
+            background: linear-gradient(
+                120deg,
+                #faf8ff,
+                #ffffff,
+                #f2edff
+            );
+            padding: 80px 0;
+        }
+        .inicio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+        .subtitulo {
+            color: var(--roxo);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+        h1 span,
+        h2 span {
+            color: var(--roxo);
+        }
+        .descricao {
+            color: var(--cinza);
+            font-size: 15px;
+            margin: 25px 0;
+            max-width: 450px;
+        }
+        .botoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .botao {
+            display: inline-block;
+            background: var(--roxo);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .botao:hover {
+            background: var(--roxo-escuro);
+            transform: translateY(-2px);
+        }
+        .secundario {
+            background: white;
+            color: var(--texto);
+            border: 1px solid #dedbea;
+        }
+        .secundario:hover {
+            background: var(--lilas);
+        }
+        .nota {
+            font-size: 11px;
+            color: #89899a;
+            margin-top: 25px;
+        }
+        .imagem-inicio {
+            position: relative;
+        }
+        .imagem-inicio img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+        .cartao {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 17px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px #0000001
+            ;
+        }
+        .cartao strong {
+            font-size: 13px;
+        }
+        .cartao p {
+            font-size: 11px;
+            color: var(--cinza);
+        }
+        .areas {
+            border-bottom: 1px solid #eeeeF5;
+            padding: 25px 0;
+        }
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 15px;
+        }
+        .areas-grid p {
+            font-size: 13px;
+            font-weight: bold;
+            color: #55566a;
+        }
+        .secao {
+            padding: 90px 0;
+        }
+        h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+        .imagem-sobre img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .sobre-grid p:not(.subtitulo) {
+            color: var(--cinza);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .link {
+            display: inline-block;
+            color: var(--roxo);
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+        .servicos {
+            background: #f8f7fc;
+        }
+        .titulo-secao {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .titulo-secao > p {
+            max-width: 300px;
+            color: var(--cinza);
+            font-size: 13px;
+        }
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        .servico {
+            background: white;
+            border: 1px solid #eeeaf7;
+            border-radius: 15px;
+            padding: 25px 20px;
+            min-height: 240px;
+            position: relative;
+            transition: 0.3s;
+        }
+        .servico:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #0000000d;
+        }
+        .icone {
+            width: 45px;
+            height: 45px;
+            background: var(--lilas);
+            color: var(--roxo);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+        .numero {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #aaa7bb;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .servico h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .servico p {
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        .servico a {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: var(--roxo);
+            font-size: 20px;
+        }
+
+        .observacao {
+            color: #88889a;
+            font-size: 11px;
+            margin-top: 20px;
+        }
+
+        /* DIFERENCIAIS */
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .texto-diferenciais {
+            color: var(--cinza);
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .lista {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .lista li {
+            margin-bottom: 13px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #55566a;
+        }
+
+        .imagem-diferenciais img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        /* CONTATO */
+
+        .contato {
+            background: #17172d;
+            color: white;
+            padding: 90px 0;
+        }
+
+        .contato .subtitulo {
+            color: #b8a7ff;
+        }
+
+        .contato h2 span {
+            color: #b8a7ff;
+        }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .texto-contato {
+            color: #b7b8ca;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .informacoes {
+            display: grid;
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .informacoes a {
+            display: grid;
+            gap: 4px;
+            border-left: 3px solid var(--roxo);
+            padding-left: 15px;
+        }
+
+        .informacoes strong {
+            font-size: 13px;
+        }
+
+        .informacoes span {
+            color: #b7b8ca;
+            font-size: 12px;
+        }
+
+        /* LOCALIZAÇÃO */
+
+        .mapa {
+            background: white;
+            color: var(--texto);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .mapa-ilustracao {
+            height: 230px;
+            background-color: #e9e6f3;
+            background-image:
+                linear-gradient(
+                    35deg,
+                    transparent 46%,
+                    white 47%,
+                    white 50%,
+                    transparent 51%
+                ),
+                linear-gradient(
+                    120deg,
+                    transparent 42%,
+                    #d5d1e7 43%,
+                    #d5d1e7 45%,
+                    transparent 46%
+                );
+            background-size: 110px 90px, 150px 130px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .pin {
+            background: var(--roxo);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .mapa-legenda {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: white;
+            padding: 10px 13px;
+            border-radius: 8px;
+        }
+
+        .mapa-legenda strong {
+            font-size: 12px;
+        }
+
+        .mapa-legenda p {
+            color: var(--cinza);
+            font-size: 10px;
+        }
+
+        .mapa-botao {
+            display: block;
+            text-align: center;
+            margin-top: 13px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            background: #101020;
+            color: white;
+            padding: 30px 0 20px;
+        }
+
+        .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #292940;
+        }
+
+        .rodape p {
+            color: #a5a5ba;
+            font-size: 12px;
+        }
+
+        .rodape-final {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 17px;
+            color: #85859a;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 950px) {
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .botao-menu {
+                display: none;
+            }
+
+            .servicos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: 92%;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+
+            nav a {
+                white-space: nowrap;
+                font-size: 12px;
+            }
+
+            .inicio {
+                padding: 50px 0;
+            }
+
+            .inicio-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .imagem-inicio img {
+                height: 280px;
+            }
+
+            .cartao {
+                left: 0;
+                bottom: -15px;
+            }
+
+            .areas-grid {
+                grid-template-columns: repeat(2, 1fr);
+                text-align: left;
+            }
+
+            .secao {
+                padding: 65px 0;
+            }
+
+            .sobre-grid,
+            .diferenciais-grid,
+            .contato-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .imagem-sobre img,
+            .imagem-diferenciais img {
+                height: 290px;
+            }
+
+            h2 {
+                font-size: 36px;
+            }
+
+            .titulo-secao {
+                display: block;
+            }
+
+            .titulo-secao > p {
+                margin-top: 20px;
+            }
+
+            .servicos-grid {
+                gap: 12px;
+            }
+
+            .servico {
+                padding: 20px 15px;
+                min-height: 225px;
+            }
+
+            .servico h3 {
+                font-size: 16px;
+            }
+
+            .servico p {
+                font-size: 11px;
+            }
+
+            .contato {
+                padding: 65px 0;
+            }
+
+            .rodape {
+                flex-wrap: wrap;
+            }
+
+            .rodape-final {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 35px;
+            }
+
+            .botoes .botao {
+                width: 100%;
+                text-align: center;
+            }
+
+            .servicos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .servico {
+                min-height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header id="inicio">
+        <div class="container menu">
+            <a href="#inicio" class="logo">
+                TECH<span>MAX</span>
+            </a>
+
+            <nav>
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <a href="#contato" class="botao-menu">
+                Fale conosco ↗
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="inicio">
+            <div class="container inicio-grid">
+
+                <div>
+                    <p class="subtitulo">
+                        TECNOLOGIA • INFORMÁTICA • ACESSÓRIOS
+                    </p>
+
+                    <h1>
+                        Seu mundo conectado.<br>
+                        <span>Sua tecnologia</span><br>
+                        em boas mãos.
+                    </h1>
+
+                    <p class="descricao">
+                        Soluções para o dia a dia digital:
+                        equipamentos, acessórios e suporte técnico
+                        para você seguir conectado.
+                    </p>
+
+                    <div class="botoes">
+                        <a href="#servicos" class="botao">
+                            Conheça os serviços →
+                        </a>
+
+                        <a href="#sobre" class="botao secundario">
+                            Sobre a Techmax
+                        </a>
+                <div class="imagem-inicio">
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85"
+                        alt="Notebook em uma mesa de trabalho"
+                    >
+                    <div class="cartao">
+                        <strong>Conecte suas ideias</strong>
+                        <p>Tecnologia para acompanhar você</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <section class="areas">
+            <div class="container areas-grid">
+                <p>⌁ Informática</p>
+                <p>▣ Celulares</p>
+                <p>◉ Acessórios</p>
+                <p>⚙ Manutenção</p>
+
+            </div>
+        </section>
+        <section class="secao" id="sobre">
+            <div class="container sobre-grid">
+
+                <div class="imagem-sobre">
+                    <img
+                        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85"
+                        alt="Pessoas trabalhando com computadores"
+                    >
+                </div>
+
+                <div>
+                    <p class="subtitulo">01 / SOBRE A EMPRESA</p>
+
+                    <h2>
+                        Mais tecnologia.<br>
+                        <span>Mais possibilidades.</span>
+                    </h2>
+
+                    <p>
+                        A Techmax Quixadá é identificada em
+                        diretórios locais como uma loja de tecnologia
+                        que atua com informática, celulares,
+                        acessórios e manutenção de equipamentos.
+                    </p>
+                    <a href="#contato" class="link">
+                        Veja como encontrar a loja →
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="secao servicos" id="servicos">
+            <div class="container">
+
+                <div class="titulo-secao">
+                    <div>
+                        <p class="subtitulo">
+                            02 / PRODUTOS E SERVIÇOS
+                        </p>
+
+                        <h2>
+                            Tecnologia para<br>
+                            <span>todas as suas necessidades.</span>
+                        </h2>
+                    </div>
+                <div class="servicos-grid">
+
+                    <article class="servico">
+                        <span class="numero">01</span>
+
+                        <div class="icone">▤</div>
+
+                        <h3>Informática</h3>
+
+                        <p>
+                            Itens e suprimentos para computadores,
+                            estudos e trabalho.
+                        </p>
+
+                        <a href="#contato">↗</a>
+                    </article>
+
+                    <article class="servico">
+                        <span class="numero">02</span>
+
+                        <div class="icone">▯</div>
+
+                        <h3>Celulares</h3>
+
+                        <p>
+                            Produtos e soluções para acompanhar
+                            sua rotina conectada.
+                        </p>
+
+                        <a href="#contato">↗</a>
+                    </article>
+
+                    <article class="servico">
+                        <span class="numero">03</span>
+
+                        <div class="icone">⌁</div>
+
+                        <h3>Acessórios</h3>
+
+                        <p>
+                            Periféricos e acessórios para
+                            complementar seus dispositivos.
+                        </p>
+
+                        <a href="#contato">↗</a>
+                    </article>
+
+                    <article class="servico">
+                        <span class="numero">04</span>
+
+                        <div class="icone">⚙</div>
+
+                        <h3>Manutenção</h3>
+
+                        <p>
+                            Referência a serviços de manutenção
+                            de equipamentos.
+                        </p>
+
+                        <a href="#contato">↗</a>
+                    </article>
+               </div>
+            </div>
+        </section>
+        <section class="secao" id="diferenciais">
+            <div class="container diferenciais-grid">
+
+                <div>
+                    <p class="subtitulo">03 / DIFERENCIAIS</p>
+
+                    <h2>
+                        Uma experiência<br>
+                        <span>simples e conectada.</span>
+                    </h2>
+                    <ul class="lista">
+                        <li>✓ Navegação clara e objetiva</li>
+                        <li>✓ Acesso rápido ao contato</li>
+                        <li>✓ Layout adaptado para celular</li>
+                        <li>✓ Informações reunidas em uma página</li>
+                    </ul>
+                </div>
+                <div class="imagem-diferenciais">
+                    <img
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+                        alt="Placa eletrônica e componentes tecnológicos"
+                    >
+                </div>
+            </div>
+        </section>
+        <section class="contato" id="contato">
+            <div class="container contato-grid">
+
+                <div>
+                    <p class="subtitulo">
+                        04 / CONTATO E LOCALIZAÇÃO
+                    </p>
+
+                    <h2>
+                        Vamos conversar<br>
+                        <span>sobre tecnologia?</span>
+                    </h2>
+                    <div class="informacoes">
+
+                        <a
+                            href="https://wa.me/5588997966959"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <strong>WhatsApp</strong>
+                            <span>(88) 99796-6959</span>
+                        </a>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Rua+Tabeli%C3%A3o+En%C3%A9as+670A+Centro+Quixad%C3%A1+CE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <strong>Endereço</strong>
+                            <span>Rua Tabelião Enéas, 670 A — Centro</span>
+                            <span>Quixadá – CE</span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="mapa">
+
+                    <div class="mapa-ilustracao">
+
+                        <span class="pin">⌖</span>
+
+                        <div class="mapa-legenda">
+                            <strong>Techmax Quixadá</strong>
+                            <p>Centro • Quixadá - CE</p>
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Rua+Tabeli%C3%A3o+En%C3%A9as+670A+Centro+Quixad%C3%A1+CE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao mapa-botao"
+                    >
+                        Ver rota no Google Maps ↗
+                    </a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container rodape">
+            <a href="#inicio" class="logo">
+                TECH<span>MAX</span>
+         </a>
+            <p>Tecnologia que conecta.</p>
+            <a href="#inicio">Voltar ao início ↑</a>
+        </div>
+        <div class="container rodape-final">
+            <p>© 2026 — EEEP MARIA CAVALCANTE COSTA</p>
+        </div>
+    </footer>
+</body>
+</html>
